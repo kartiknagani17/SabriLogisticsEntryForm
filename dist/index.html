@@ -5,85 +5,333 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Sabri Logistics · Goods Transport | Veraval, Gujarat</title>
   <meta name="description" content="Sabri Logistics is a goods transport and parcel booking company based in Veraval, Gujarat. Part load, full truck load and door delivery with a proper receipt for every consignment.">
+  <meta name="theme-color" content="#0b0b0b">
   <link rel="icon" href="assets/logo.png">
-  <link rel="stylesheet" href="site.css?v=20261121b">
+  <link rel="preload" href="fonts/big-shoulders-stencil-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="home.css?v=20261201b">
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="vendor/SplitText.min.js" defer></script>
+  <script src="vendor/lenis.min.js" defer></script>
+  <script src="home.js?v=20261201b" defer></script>
 </head>
 <body>
-  <header class="top"><div class="wrap">
-    <a class="logo" href="/"><img src="assets/logo.png" alt="Sabri Logistics logo" width="68" height="44"><b>SABRI LOGISTICS</b></a>
-    <nav class="nav"><a href="#services">Services</a><a href="#how">How it works</a><a href="#why">Why us</a><a href="#contact">Contact</a><a class="btn sec" href="/error">Login</a></nav>
-  </div></header>
 
-  <div class="hero"><div class="wrap">
-    <div>
-      <div class="eyebrow">Goods transport · Gujarat</div>
-      <h1>Reliable transport for your goods, from booking to delivery.</h1>
-      <p>Sabri Logistics carries parcels, cartons and full loads by road, with a proper receipt for every consignment and clear communication at every step.</p>
-      <div class="cta"><a class="btn pri" href="#contact">Book a consignment</a><a class="btn ghost" href="#services">Our services</a></div>
-    </div>
-    <div class="hero-card">
-      <h3>What you can expect</h3>
-      <ul>
-        <li>Printed GC (goods consignment) receipt for every booking</li>
-        <li>Receipt sent to you on WhatsApp</li>
-        <li>Paid, To-Pay and To-be-Billed options</li>
-        <li>Door delivery on request</li>
-      </ul>
-    </div>
-  </div></div>
+<!-- Loader -->
+<div class="loader" aria-hidden="true">
+  <div class="loader__panel loader__panel--top"></div>
+  <div class="loader__panel loader__panel--bot"></div>
+  <div class="loader__inner">
+    <span class="loader__num">000</span>
+    <span class="loader__lbl mono">Loading the truck</span>
+    <span class="loader__bar"><i></i></span>
+  </div>
+</div>
 
-  <section id="services"><div class="wrap">
-    <div class="sec-head"><div class="eyebrow" style="color:var(--orange)">What we do</div><h2>Transport services</h2><p>From a single bundle to a full truck, we book, carry and deliver with clear paperwork.</p></div>
-    <div class="grid2">
-      <div class="card"><div class="ic">&#128230;</div><h3>Parcel &amp; part load</h3><p>Bags, boxes, cartons, rolls and bundles booked and carried together with other consignments.</p></div>
-      <div class="card"><div class="ic">&#128667;</div><h3>Full truck load</h3><p>Dedicated vehicles for larger consignments, with a lorry receipt listing every GC on board.</p></div>
-      <div class="card"><div class="ic">&#127968;</div><h3>Door delivery</h3><p>Goods delivered from our godown to the consignee's door, with a delivery slip for every round.</p></div>
-      <div class="card"><div class="ic">&#128172;</div><h3>WhatsApp updates</h3><p>Your GC receipt is sent as a PDF on WhatsApp as soon as the booking is saved.</p></div>
-    </div>
-  </div></section>
+<!-- Cursor + scroll progress -->
+<div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><em></em></span></div>
+<div class="progress" aria-hidden="true"><span class="progress__road"></span><span class="progress__truck"></span></div>
 
-  <section id="how" class="alt"><div class="wrap">
-    <div class="sec-head"><div class="eyebrow" style="color:var(--orange)">How it works</div><h2>Four simple steps</h2></div>
-    <div class="grid4">
-      <div class="step"><div class="n">1</div><h3>Book</h3><p style="color:var(--muted)">Bring your goods to us. We weigh them and record the consignor, consignee and charges.</p></div>
-      <div class="step"><div class="n">2</div><h3>Get your GC receipt</h3><p style="color:var(--muted)">You get a printed GC receipt with its number, and a copy on WhatsApp if you share your number.</p></div>
-      <div class="step"><div class="n">3</div><h3>We transport</h3><p style="color:var(--muted)">Goods travel by road on our trucks, listed on a lorry receipt so every consignment can be traced.</p></div>
-      <div class="step"><div class="n">4</div><h3>Delivered</h3><p style="color:var(--muted)">Goods are handed over at the godown or delivered to the door, against a signed delivery slip.</p></div>
-    </div>
-  </div></section>
+<!-- Header -->
+<header class="hdr">
+  <a class="hdr__logo" href="#top" aria-label="Sabri Logistics home">
+    <span class="hdr__chip"><img src="assets/logo.png" alt="" width="62" height="40"></span>
+    <span class="hdr__word">Sabri<em>Logistics</em></span>
+  </a>
+  <nav class="hdr__nav" aria-label="Main">
+    <a href="#services" class="roll" data-text="Services"><span>Services</span></a>
+    <a href="#receipt" class="roll" data-text="Booking"><span>Booking</span></a>
+    <a href="#journey" class="roll" data-text="Journey"><span>Journey</span></a>
+    <a href="#why" class="roll" data-text="Why us"><span>Why us</span></a>
+    <a href="#contact" class="roll" data-text="Contact"><span>Contact</span></a>
+  </nav>
+  <div class="hdr__actions">
+    <a class="hdr__login mono" href="/error">Login</a>
+    <a class="btn btn--yellow btn--sm" href="tel:+919998622244" data-magnetic data-cursor="Call">Call now</a>
+    <button class="hdr__burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
+  </div>
+</header>
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Mobile">
+    <a href="#services">Services</a><a href="#receipt">Booking</a><a href="#journey">Journey</a><a href="#why">Why us</a><a href="#contact">Contact</a><a href="/error">Login</a>
+  </nav>
+  <a class="menu__call mono" href="tel:+919998622244">+91 99986 22244</a>
+</div>
 
-  <section id="why"><div class="wrap">
-    <div class="sec-head"><div class="eyebrow" style="color:var(--orange)">Why Sabri Logistics</div><h2>Transport done properly</h2><p>Simple, traceable and well documented.</p></div>
-    <div class="grid3">
-      <div class="card"><h3>Proper paperwork</h3><p>Every consignment gets a GC number and a receipt in three copies: consignor, consignee and driver.</p></div>
-      <div class="card"><h3>Traceable</h3><p>Bookings, lorry receipts, inward records and delivery slips are kept in one system, so a consignment can always be tracked down.</p></div>
-      <div class="card"><h3>Careful handling</h3><p>Goods are checked in on arrival and recorded, so anything missing is spotted straight away.</p></div>
-    </div>
-  </div></section>
+<main>
 
-  <section id="contact" class="alt"><div class="wrap">
-    <div class="sec-head"><div class="eyebrow" style="color:var(--orange)">Contact</div><h2>Book or ask about a consignment</h2><p>Call or visit during working hours (Mon–Sat, 9:00 am – 8:00 pm).</p></div>
-    <div class="contact">
-      <div class="card"><dl>
-        <div><dt>Address</dt><dd>Shop No. 07, Khara Kuva, Gandhi Chowk, Vegetable Market, Veraval, Gir-Somnath, Gujarat – 362265, India</dd></div>
-        <div><dt>Phone</dt><dd><a href="tel:+919998622244">+91 99986 22244</a></dd></div>
-        <div><dt>Email</dt><dd><a href="mailto:sabrilogistics1@gmail.com">sabrilogistics1@gmail.com</a></dd></div>
-      </dl></div>
-      <div class="card" style="background:var(--navy);color:#fff;border-color:var(--navy)">
-        <h3 style="margin-top:0;font-size:22px">Sending goods regularly?</h3>
-        <p style="color:#d3e1f0">Ask about To-be-Billed accounts: book through the month and settle one bill.</p>
-        <p style="margin:22px 0 0"><a class="btn pri" href="tel:+919998622244">Call now</a></p>
+<!-- 1. HERO -->
+<section class="hero" id="top">
+  <canvas class="hero__canvas" aria-hidden="true"></canvas>
+  <div class="hero__status mono" aria-live="off">
+    <span>Veraval · <b data-clock>--:--</b> IST</span>
+    <span class="hero__open" data-open>Booking counter</span>
+  </div>
+  <div class="hero__content">
+    <p class="eyebrow hero__eyebrow"><b>00</b>Goods transport · Gir-Somnath, Gujarat</p>
+    <h1 class="display hero__title">
+      <span class="line"><span>From Veraval</span></span>
+      <span class="line"><span>to your</span></span>
+      <span class="line"><span class="o">doorstep.</span></span>
+    </h1>
+    <div class="hero__foot">
+      <p class="hero__lede">Parcels, cartons and full loads carried by road, with a proper receipt for every consignment and clear communication at every step.</p>
+      <div class="hero__ctas">
+        <a class="btn btn--yellow" href="#contact" data-magnetic>Book a consignment</a>
+        <a class="btn btn--ghost" href="#receipt" data-magnetic>See how it works</a>
       </div>
     </div>
-  </div></section>
+  </div>
+  <div class="hero__marquee mono" aria-hidden="true">
+    <div class="marquee"><div class="marquee__track">
+      <span>Parcels</span><i>✦</i><span>Part load</span><i>✦</i><span>Full truck load</span><i>✦</i><span>Door delivery</span><i>✦</i><span>WhatsApp receipts</span><i>✦</i><span>Paid · To-Pay · To-be-Billed</span><i>✦</i>
+      <span>Parcels</span><i>✦</i><span>Part load</span><i>✦</i><span>Full truck load</span><i>✦</i><span>Door delivery</span><i>✦</i><span>WhatsApp receipts</span><i>✦</i><span>Paid · To-Pay · To-be-Billed</span><i>✦</i>
+    </div></div>
+  </div>
+  <div class="hero__scroll mono" aria-hidden="true"><span>Scroll</span><i></i></div>
+</section>
 
-  <footer><div class="wrap">
-    <div class="cols">
-      <div><h4>Sabri Logistics</h4><p style="margin:0">Goods transport &amp; parcel booking.<br>Veraval, Gujarat, India.</p></div>
-      <div><h4>Company</h4><ul><li><a href="#services">Services</a></li><li><a href="#how">How it works</a></li><li><a href="#contact">Contact</a></li></ul></div>
-      <div><h4>Legal</h4><ul><li><a href="/privacy">Privacy policy</a></li><li><a href="/terms">Terms of service</a></li><li><a href="/error">Login</a></li></ul></div>
+<!-- 2. MANIFESTO -->
+<section class="manifesto">
+  <div class="manifesto__meta mono"><span>01 — The promise</span><span>Sabri Logistics · Veraval</span></div>
+  <p class="manifesto__text display" data-words>We carry bags, boxes, cartons, rolls and full truck loads across Gujarat by road. Every single one leaves with its own <span class="o">receipt.</span></p>
+  <div class="manifesto__foot mono"><span>Simple</span><span>Traceable</span><span>Well documented</span></div>
+</section>
+
+<!-- 3. RECEIPT SCENE (pinned) -->
+<section class="rcpt" id="receipt">
+  <div class="rcpt__inner">
+    <div class="rcpt__left">
+      <p class="eyebrow"><b>02</b>How a booking works</p>
+      <h2 class="display rcpt__title" data-split>Every parcel gets its <span class="o">paper.</span></h2>
+      <ol class="rcpt__steps">
+        <li class="is-active"><span class="mono">01</span><div><b>Weighed &amp; recorded</b><p>Bring your goods to us. We weigh them and record the consignor, consignee and charges.</p></div></li>
+        <li><span class="mono">02</span><div><b>GC receipt printed</b><p>You get a printed goods consignment (GC) receipt with its own GC number.</p></div></li>
+        <li><span class="mono">03</span><div><b>Three copies</b><p>One for the consignor, one for the consignee and one that travels with the driver.</p></div></li>
+        <li><span class="mono">04</span><div><b>On your WhatsApp</b><p>Share your number and the receipt arrives as a PDF as soon as the booking is saved.</p></div></li>
+      </ol>
     </div>
-    <div class="legal"><span>&copy; 2026 Sabri Logistics. All rights reserved.</span><span>Subject to Veraval jurisdiction.</span></div>
-  </div></footer>
+
+    <div class="rcpt__stage" aria-hidden="true">
+      <div class="printer">
+        <div class="printer__body"><span class="printer__led"></span><span class="mono">GC · Printer 01</span><span class="printer__grille"></span></div>
+        <div class="printer__slot"></div>
+      </div>
+      <div class="paper-wrap">
+        <div class="paper paper--3"><span class="copy-tag mono">Driver copy</span></div>
+        <div class="paper paper--2"><span class="copy-tag mono">Consignee copy</span></div>
+        <div class="paper paper--1">
+          <div class="paper__watermark display">Specimen</div>
+          <div class="rl rl--head"><b class="display">Sabri Logistics</b><span>Veraval · Gir-Somnath</span></div>
+          <div class="rl rl--title mono">Goods consignment note</div>
+          <div class="rl"><span>GC No.</span><b>0000 · SPECIMEN</b></div>
+          <div class="rl"><span>From</span><b>Veraval</b></div>
+          <div class="rl"><span>To</span><b>Your city</b></div>
+          <div class="rl"><span>Consignor</span><b>A. Sender</b></div>
+          <div class="rl"><span>Consignee</span><b>B. Receiver</b></div>
+          <div class="rl"><span>Packages</span><b>4 CTN</b></div>
+          <div class="rl rl--pay">
+            <span class="pill">Paid</span>
+            <span class="pill pill--on">To-Pay
+              <svg class="pay-circle" viewBox="0 0 120 50" preserveAspectRatio="none"><path pathLength="300" d="M8 27 C 8 9, 108 5, 113 24 C 118 43, 24 49, 10 33 C 4 26, 20 12, 48 9"/></svg>
+            </span>
+            <span class="pill">To-be-Billed</span>
+          </div>
+          <div class="rl rl--bar"><i class="barcode"></i></div>
+          <div class="stamp display">Booked</div>
+          <span class="copy-tag mono">Consignor copy</span>
+        </div>
+      </div>
+      <div class="phone">
+        <div class="phone__notch"></div>
+        <div class="phone__top mono"><span class="phone__avatar"><img src="assets/logo.png" alt=""></span><span><b>Sabri Logistics</b><small>online</small></span></div>
+        <div class="phone__chat">
+          <div class="bubble bubble--doc">
+            <span class="doc"><svg viewBox="0 0 24 30"><path d="M2 1h13l7 7v21H2z" fill="#fff" stroke="#0b0b0b" stroke-width="1.5"/><path d="M15 1v7h7" fill="none" stroke="#0b0b0b" stroke-width="1.5"/><rect x="5" y="17" width="14" height="6" fill="#ffd400" stroke="#0b0b0b"/></svg></span>
+            <span><b>GC-receipt.pdf</b><small class="mono">PDF · 1 page</small></span>
+          </div>
+          <div class="bubble">Hello! Your consignment has been booked. Your receipt is attached.<small class="mono">✓✓</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. SERVICES (stacked cards) -->
+<section class="svc" id="services">
+  <div class="svc__head">
+    <p class="eyebrow"><b>03</b>What we do</p>
+    <h2 class="display" data-split>From a single bundle <span class="o">to a full truck.</span></h2>
+    <p class="svc__lede">We book, carry and deliver with clear paperwork, whatever the size of the consignment.</p>
+  </div>
+  <div class="svc__cards">
+    <article class="svc-card svc-card--yellow" style="--i:0">
+      <div class="svc-card__txt"><span class="svc-card__n display">01</span><h3 class="display">Parcel &amp; part load</h3><p>Bags, boxes, cartons, rolls and bundles booked and carried together with other consignments.</p></div>
+      <div class="svc-card__art art-boxes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </article>
+    <article class="svc-card svc-card--white" style="--i:1">
+      <div class="svc-card__txt"><span class="svc-card__n display">02</span><h3 class="display">Full truck load</h3><p>Dedicated vehicles for larger consignments, with a lorry receipt listing every GC on board.</p></div>
+      <div class="svc-card__art art-truck" aria-hidden="true"><div class="art-truck__road"></div><div class="art-truck__body"><span></span><b></b><i></i><i></i></div></div>
+    </article>
+    <article class="svc-card svc-card--concrete" style="--i:2">
+      <div class="svc-card__txt"><span class="svc-card__n display">03</span><h3 class="display">Door delivery</h3><p>Goods delivered from our godown to the consignee's door, with a delivery slip for every round.</p></div>
+      <div class="svc-card__art art-door" aria-hidden="true"><div class="art-door__frame"><div class="art-door__leaf"></div></div><div class="art-door__box"></div></div>
+    </article>
+    <article class="svc-card svc-card--steel" style="--i:3">
+      <div class="svc-card__txt"><span class="svc-card__n display">04</span><h3 class="display">WhatsApp updates</h3><p>Your GC receipt is sent as a PDF on WhatsApp as soon as the booking is saved.</p></div>
+      <div class="svc-card__art art-chat" aria-hidden="true"><i></i><i></i><i></i></div>
+    </article>
+  </div>
+</section>
+
+<!-- 5. JOURNEY (pinned horizontal road) -->
+<section class="road" id="journey">
+  <div class="road__pin">
+    <div class="road__sky"></div>
+    <div class="road__hud">
+      <div>
+        <p class="eyebrow"><b>04</b>After booking</p>
+        <h2 class="display road__title">Veraval → <span class="o">your door</span></h2>
+      </div>
+      <div class="road__meter mono"><span>Step <b data-step>01</b> / 04</span><span class="road__mini"><i></i></span></div>
+    </div>
+    <div class="road__layer road__far" aria-hidden="true">
+      <div class="road__sea"><span class="boat"></span><span class="boat boat--2"></span></div>
+      <svg viewBox="0 0 2600 300" preserveAspectRatio="none"><path d="M0 300 V210 C120 170 200 190 300 200 S520 120 640 150 S860 210 980 170 S1200 90 1340 130 S1560 200 1700 160 S1920 100 2060 140 S2300 190 2440 150 S2560 140 2600 150 V300Z"/></svg>
+    </div>
+    <div class="road__layer road__mid" aria-hidden="true"></div>
+    <div class="road__layer road__near">
+      <div class="road__asphalt"></div>
+      <div class="stone" style="--x:70vw"><div class="stone__card"><b class="display">Loaded</b><p>Your GC goes on a lorry receipt that lists every consignment on board.</p></div><div class="stone__body"><span class="display">01</span></div></div>
+      <div class="stone" style="--x:170vw"><div class="stone__card"><b class="display">On the road</b><p>Goods travel by road on our trucks, so every consignment can be traced.</p></div><div class="stone__body"><span class="display">02</span></div></div>
+      <div class="stone" style="--x:270vw"><div class="stone__card"><b class="display">Checked in</b><p>On arrival, goods are checked in and recorded, so anything missing is spotted straight away.</p></div><div class="stone__body"><span class="display">03</span></div></div>
+      <div class="stone" style="--x:370vw"><div class="stone__card"><b class="display">At your door</b><p>Collect from the godown, or we deliver to the door against a signed delivery slip.</p></div><div class="stone__body"><span class="display">04</span></div></div>
+      <div class="house" aria-hidden="true">
+        <div class="house__roof"></div>
+        <div class="house__wall"><span class="house__win"></span><div class="house__door"><div class="house__leaf"></div></div></div>
+        <div class="house__parcel"></div>
+        <div class="slip">
+          <span class="mono">Delivery slip</span><b class="display">Received</b>
+          <svg viewBox="0 0 160 50"><path pathLength="1" d="M6 34 C 18 10, 26 10, 24 30 S 34 44, 44 22 S 56 8, 58 30 C 60 40, 70 18, 80 26 S 96 40, 104 24 C 110 14, 118 30, 128 28 S 146 20, 154 24"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="truck" aria-hidden="true">
+      <span class="puff"></span><span class="puff"></span><span class="puff"></span>
+      <svg viewBox="0 0 440 175">
+        <ellipse cx="225" cy="168" rx="215" ry="7" fill="rgba(11,11,11,.22)"/>
+        <rect x="10" y="18" width="282" height="108" rx="6" fill="#ffd400"/>
+        <g stroke="rgba(11,11,11,.16)" stroke-width="2">
+          <path d="M40 22v100M70 22v100M100 22v100M130 22v100M160 22v100M190 22v100M220 22v100M250 22v100"/>
+        </g>
+        <rect x="10" y="18" width="282" height="12" rx="4" fill="#0b0b0b"/>
+        <text x="28" y="92" font-family="Stencil, Impact, sans-serif" font-weight="900" font-size="62" fill="#0b0b0b" letter-spacing="1">SABRI</text>
+        <text x="31" y="112" font-family="Archivo Narrow, Arial, sans-serif" font-weight="700" font-size="13" fill="#0b0b0b" letter-spacing="5">LOGISTICS · VERAVAL</text>
+        <rect x="8" y="126" width="404" height="11" fill="#161616"/>
+        <rect x="296" y="26" width="6" height="26" rx="2" fill="#161616"/>
+        <path d="M300 44h70q14 0 22 12l26 38q6 9 6 20v22H300z" fill="#0b0b0b"/>
+        <path d="M318 54h48q8 0 13 7l18 27h-79z" fill="#8a8a86"/>
+        <path d="M322 58h20l-12 26h-8z" fill="#fff" opacity=".35"/>
+        <rect x="300" y="100" width="124" height="6" fill="#ffd400"/>
+        <path d="M352 92v34" stroke="#3d3d3a" stroke-width="2"/>
+        <rect x="360" y="96" width="12" height="3" rx="1.5" fill="#3d3d3a"/>
+        <rect x="418" y="110" width="8" height="10" rx="2" fill="#ffffff"/>
+        <rect x="298" y="134" width="130" height="9" rx="3" fill="#161616"/>
+        <g class="wheel" transform="translate(82 146)"><g class="spin"><circle r="22" fill="#0b0f17"/><circle r="12" fill="#8a8a86"/><path d="M-12 0H12M0 -12V12M-8.5 -8.5L8.5 8.5M-8.5 8.5L8.5 -8.5" stroke="#0b0f17" stroke-width="3"/><circle r="4" fill="#0b0f17"/></g></g>
+        <g class="wheel" transform="translate(134 146)"><g class="spin"><circle r="22" fill="#0b0f17"/><circle r="12" fill="#8a8a86"/><path d="M-12 0H12M0 -12V12M-8.5 -8.5L8.5 8.5M-8.5 8.5L8.5 -8.5" stroke="#0b0f17" stroke-width="3"/><circle r="4" fill="#0b0f17"/></g></g>
+        <g class="wheel" transform="translate(376 146)"><g class="spin"><circle r="22" fill="#0b0f17"/><circle r="12" fill="#8a8a86"/><path d="M-12 0H12M0 -12V12M-8.5 -8.5L8.5 8.5M-8.5 8.5L8.5 -8.5" stroke="#0b0f17" stroke-width="3"/><circle r="4" fill="#0b0f17"/></g></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 6. WHY -->
+<section class="why" id="why">
+  <div class="why__grid">
+    <div class="why__head">
+      <p class="eyebrow"><b>05</b>Why Sabri Logistics</p>
+      <h2 class="display" data-split>Transport, <span class="o">done properly.</span></h2>
+      <p class="why__lede">Simple, traceable and well documented, from the counter in Veraval to the consignee's hands.</p>
+    </div>
+    <ol class="why__list">
+      <li class="why__row" data-reveal><span class="why__n display">A</span><div><h3 class="display">Proper paperwork</h3><p>Every consignment gets a GC number and a receipt in three copies: consignor, consignee and driver.</p></div></li>
+      <li class="why__row" data-reveal><span class="why__n display">B</span><div><h3 class="display">Traceable</h3><p>Bookings, lorry receipts, inward records and delivery slips are kept in one system, so a consignment can always be tracked down.</p></div></li>
+      <li class="why__row" data-reveal><span class="why__n display">C</span><div><h3 class="display">Careful handling</h3><p>Goods are checked in on arrival and recorded, so anything missing is spotted straight away.</p></div></li>
+    </ol>
+  </div>
+
+  <div class="facts">
+    <div class="fact" data-reveal><b class="display" data-count="3">3</b><span class="mono">Copies of every GC receipt</span></div>
+    <div class="fact" data-reveal><b class="display" data-count="3">3</b><span class="mono">Ways to pay for freight</span></div>
+    <div class="fact" data-reveal><b class="display" data-count="6">6</b><span class="mono">Days a week, Mon–Sat</span></div>
+    <div class="fact" data-reveal><b class="display"><span data-count="9">9</span>–<span data-count="8">8</span></b><span class="mono">Counter open, 9 am to 8 pm</span></div>
+  </div>
+
+  <div class="pay" data-reveal>
+    <div class="pay__head"><p class="eyebrow"><b>$</b>Pick how you pay</p></div>
+    <div class="pay__tabs" role="tablist" aria-label="Payment options">
+      <button role="tab" aria-selected="true" aria-controls="pay-panel" data-pay="0">Paid</button>
+      <button role="tab" aria-selected="false" aria-controls="pay-panel" data-pay="1">To-Pay</button>
+      <button role="tab" aria-selected="false" aria-controls="pay-panel" data-pay="2">To-be-Billed</button>
+      <span class="pay__hl" aria-hidden="true"></span>
+    </div>
+    <p class="pay__panel display" id="pay-panel" role="tabpanel" aria-live="polite">Pay the freight when you book. Your receipt shows it as paid.</p>
+  </div>
+</section>
+
+<!-- 7. CTA + CONTACT -->
+<section class="cta" id="contact">
+  <div class="tapes" aria-hidden="true">
+    <div class="tape tape--a"><div class="tape__track mono"><span>Book a consignment ✦ Call +91 99986 22244 ✦ Veraval, Gujarat ✦ </span><span>Book a consignment ✦ Call +91 99986 22244 ✦ Veraval, Gujarat ✦ </span></div></div>
+    <div class="tape tape--b"><div class="tape__track mono"><span>Paid ✦ To-Pay ✦ To-be-Billed ✦ Door delivery ✦ </span><span>Paid ✦ To-Pay ✦ To-be-Billed ✦ Door delivery ✦ </span></div></div>
+  </div>
+
+  <div class="cta__main">
+    <h2 class="display cta__title" data-split>Got goods<br>to <span class="o">send?</span></h2>
+    <a class="call-block" href="tel:+919998622244" data-magnetic data-cursor="Call" aria-label="Call Sabri Logistics on +91 99986 22244">
+      <span>Call the booking counter</span>
+      <b>+91 99986 22244</b>
+      <i><span>Mon–Sat · 9 am – 8 pm</span><span>→</span></i>
+    </a>
+  </div>
+
+  <div class="contact">
+    <div class="contact__card" data-reveal>
+      <span class="mono">Visit</span>
+      <p>Shop No. 07, Khara Kuva, Gandhi Chowk, Vegetable Market, Veraval, Gir-Somnath, Gujarat – 362265, India</p>
+    </div>
+    <div class="contact__card" data-reveal>
+      <span class="mono">Call</span>
+      <p><a class="big-link display" href="tel:+919998622244" data-cursor="Call">+91 99986 22244</a></p>
+    </div>
+    <div class="contact__card" data-reveal>
+      <span class="mono">Email</span>
+      <p><a class="big-link display" href="mailto:sabrilogistics1@gmail.com" data-cursor="Mail">sabrilogistics1@gmail.com</a></p>
+    </div>
+    <div class="contact__card" data-reveal>
+      <span class="mono">Hours</span>
+      <p>Mon–Sat, 9:00 am – 8:00 pm</p>
+    </div>
+    <div class="contact__card contact__card--yellow" data-reveal>
+      <span class="mono">Sending goods regularly?</span>
+      <p>Ask about To-be-Billed accounts: book through the month and settle one bill.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- 8. FOOTER -->
+<footer class="ftr">
+  <div class="ftr__cols">
+    <div><h4 class="mono">Sabri Logistics</h4><p>Goods transport &amp; parcel booking.<br>Veraval, Gujarat, India.</p></div>
+    <div><h4 class="mono">Company</h4><ul><li><a href="#services">Services</a></li><li><a href="#journey">How it works</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <div><h4 class="mono">Legal</h4><ul><li><a href="/privacy">Privacy policy</a></li><li><a href="/terms">Terms of service</a></li><li><a href="/error">Login</a></li></ul></div>
+    <div><a class="ftr__top mono" href="#top" data-magnetic>Back to top ↑</a></div>
+  </div>
+  <div class="ftr__word display" aria-hidden="true"><span>S</span><span>A</span><span>B</span><span>R</span><span>I</span></div>
+  <div class="ftr__legal mono"><span>&copy; 2026 Sabri Logistics. All rights reserved.</span><span>Subject to Veraval jurisdiction.</span></div>
+</footer>
+
 </body>
 </html>
